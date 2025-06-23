@@ -15,6 +15,7 @@ module.exports = {
           '@store': './src/store',
           '@utils': './src/shared/utils',
           '@types': './src/types/index.ts',
+          // '@specs': './specs',
           test: './test',
           underscores: 'lodash',
         },
