@@ -16,6 +16,14 @@
     "type-check": "tsc --noEmit",
     "prepare": "husky"
   },
+  "codegenConfig": {
+    "name": "NativeSplashScreenSpec",
+    "type": "modules",
+    "jsSrcsDir": "specs",
+    "android": {
+      "javaPackageName": "com.pawsfect"
+    }
+  },
   "dependencies": {
     "@formatjs/intl-locale": "^4.0.2",
     "@formatjs/intl-pluralrules": "^5.2.16",

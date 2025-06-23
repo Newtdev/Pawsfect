@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {StyleSheet, View} from 'react-native';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
@@ -10,9 +10,19 @@ import ParentScrollView from '@shared/components/container/ParentScrollView';
 
 import RightHeaderContainer from '@shared/components/container/RightHeaderContainer';
 import ScreenHeaderDescription from '@shared/components/screen-header/ScreenHeaderDescription';
+import {hideSplash} from 'specs/NativeSplashScreen';
 
 function App(): React.JSX.Element {
   const [pin, setPin] = useState('');
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      hideSplash();
+    }, 1000); // Hide after 1 second (adjust as needed)
+
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <GestureHandlerRootView>
       <SafeAreaProvider>
@@ -20,11 +30,11 @@ function App(): React.JSX.Element {
           screenTitle={
             <ScreenHeaderDescription
               title={'Welcome to Pawfect'}
-              description="pet management app"
+              description='pet management app'
               rightContainer={
                 <RightHeaderContainer
-                  leftIcon="notification"
-                  rightIcon="chevronLeft"
+                  leftIcon='notification'
+                  rightIcon='chevronLeft'
                 />
               }
             />

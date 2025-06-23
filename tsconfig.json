@@ -15,6 +15,7 @@
       "@store/*": ["./src/store/*"],
       "@utils/*": ["./src/shared/utils/*"],
       "@types": ["./src/shared/types/index.ts"]
+      // "@specs": ["./specs/*"]
     },
     "isolatedModules": true
   },
