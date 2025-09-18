@@ -1,4 +1,4 @@
-export const Theme = {
+const Theme = {
   primary: {
     transparent: '#45A94D05',
     default: '#319039',
@@ -21,3 +21,5 @@ export const Theme = {
   warning: '#FFAD33',
   error: {default: '#C50606', transparent: '#EF332D17'},
 };
+
+export default Theme;

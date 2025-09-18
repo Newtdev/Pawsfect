@@ -1,7 +1,3 @@
-import type {ViewPropsType} from '@shared/types';
-import {horizontalScale, verticalScale} from '@shared/utils/helpers';
-import textCompVariant from '@shared/utils/text';
-import {Theme} from '@shared/utils/themes';
 import React from 'react';
 import {
   Pressable,
@@ -9,10 +5,14 @@ import {
   TextInput,
   View,
   type TextStyle,
-  AccessibilityProps,
 } from 'react-native';
-import {textInputStyles} from '../styles';
-import If from '../container/If';
+
+import type {ViewPropsType} from '@shared/types';
+import {horizontalScale, verticalScale} from '@shared/utils/helpers';
+import textCompVariant from '@shared/utils/text';
+import Theme from '@shared/utils/themes';
+import {textInputStyles} from '@shared/components/styles';
+import If from '@shared/components/container/If';
 
 type InputFieldProps = {
   textInputStyle?: TextStyle;

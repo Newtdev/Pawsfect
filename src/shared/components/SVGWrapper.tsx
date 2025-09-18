@@ -1,5 +1,6 @@
 import type {ViewStyle} from 'react-native';
 import React, {type JSX} from 'react';
+
 import svg from '@assets/svg';
 
 /**

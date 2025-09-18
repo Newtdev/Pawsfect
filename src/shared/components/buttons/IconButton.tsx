@@ -1,10 +1,10 @@
 import React, {type JSX} from 'react';
-import SVGWrapper from '../SVGWrapper';
 
 import type {IconName, ViewPropsType} from '@shared/types';
-import PawfectButton from './PawfectButton';
-import {buttons} from '../styles';
 import {verticalScale, horizontalScale} from '@shared/utils/helpers';
+import PawfectButton from '@shared/components/buttons/PawfectButton';
+import {buttons} from '@shared/components/styles';
+import SVGWrapper from '@shared/components/SVGWrapper';
 
 export interface IconButtonProps {
   buttonContainerStyle?: ViewPropsType;

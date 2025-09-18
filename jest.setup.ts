@@ -9,12 +9,15 @@ if (typeof reanimated.setUpTests === 'function') {
 // Mock react-native modules
 jest.mock('react-native-reanimated', () => {
   const Reanimated = require('react-native-reanimated/mock');
-  // The mock for `call` immediately calls the callback which is incorrect
-  // So we override it with a no-op
+
   Reanimated.default.call = () => {};
   return Reanimated;
 });
 
+// Mock for react-native-keyboard-controller modules
+jest.mock('react-native-keyboard-controller', () =>
+  require('react-native-keyboard-controller/jest'),
+);
 // Silence the warning: Animated: `useNativeDriver` is not supported
 // jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 

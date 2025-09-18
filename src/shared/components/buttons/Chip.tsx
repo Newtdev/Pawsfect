@@ -1,11 +1,11 @@
 import React, {useMemo, type JSX} from 'react';
-import {moderateScale, verticalScale} from '@shared/utils/helpers';
+
 import type {ViewPropsType} from '@shared/types';
-import PawfectButton from './PawfectButton';
 import textCompVariant from '@shared/utils/text';
-import {StyleSheet} from 'react-native';
-import {Theme} from '@shared/utils/themes';
-import Caption from '../Text/Caption';
+import Theme from '@shared/utils/themes';
+import PawfectButton from '@shared/components/buttons/PawfectButton';
+import {chipStyle} from '@shared/components/styles';
+import Caption from '@shared/components/text/Caption';
 
 export interface IconButtonProps {
   buttonContainerStyle?: ViewPropsType;
@@ -56,16 +56,3 @@ export default function Chip({
     </PawfectButton>
   );
 }
-
-const chipStyle = StyleSheet.create({
-  chip: {
-    paddingVertical: moderateScale(8),
-    paddingHorizontal: moderateScale(24),
-    borderWidth: 1,
-    borderRadius: moderateScale(16),
-    height: verticalScale(31),
-  },
-  body: {
-    color: Theme.grey0,
-  },
-});
