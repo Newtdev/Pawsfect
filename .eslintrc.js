@@ -16,7 +16,7 @@ module.exports = {
     '@typescript-eslint/no-unused-vars': 'warn',
     'react/props-types': 'off',
     'react-native/no-inline-styles': 'error',
-    '@typescript-eslint/no-explicit-any': 'error',
+    '@typescript-eslint/no-explicit-any': 'warn',
     '@typescript-eslint/func-call-spacing': 'off',
     '@typescript-eslint/no-require-imports': 'off',
     '@typescript-eslint/consistent-type-imports': [

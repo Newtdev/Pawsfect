@@ -7,7 +7,7 @@
     "types": ["react-native", "react", "node", "jest"],
     "baseUrl": ".",
     "paths": {
-      "@assets/*": ["./src/assets/*"],
+      "@assets/*": ["src/core/assets/*"],
       "@hooks/*": ["./src/shared/hooks/*"],
       "@navigator/*": ["./src/navigator/*"],
       "@shared/*": ["./src/shared/*"],

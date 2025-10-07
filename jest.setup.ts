@@ -15,9 +15,12 @@ jest.mock('react-native-reanimated', () => {
 });
 
 // Mock for react-native-keyboard-controller modules
-jest.mock('react-native-keyboard-controller', () =>
-  require('react-native-keyboard-controller/jest'),
-);
+jest.mock('react-native-keyboard-controller', () => {
+  const keyboardController = require('react-native-keyboard-controller');
+
+  keyboardController.default.call = () => {};
+  return keyboardController;
+});
 // Silence the warning: Animated: `useNativeDriver` is not supported
 // jest.mock('react-native/Libraries/Animated/NativeAnimatedHelper');
 

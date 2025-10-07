@@ -9,6 +9,7 @@ import android.os.Bundle
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
 class MainActivity : ReactActivity() {
+  
 
     override fun onCreate(savedInstanceState: Bundle?) {
         //call before `super.onCreate`
@@ -16,7 +17,7 @@ class MainActivity : ReactActivity() {
         installSplashScreen() // Initializes the new Splash Screen API
 //        setTheme(R.style.AppTheme)
 
-        super.onCreate(savedInstanceState)
+        super.onCreate(null)
     }
     /**
      * Returns the name of the main component registered from JavaScript. This is used to schedule

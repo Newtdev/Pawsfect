@@ -14,11 +14,13 @@ import textCompVariant from '@shared/utils/text';
 interface HeaderProps {
   variant?: StyleProp<TextStyle>;
   textStyle?: TextStyle;
+  children: string;
 }
 
 export default function Header({
   variant = textCompVariant.headerLarge,
   textStyle = {},
+  children,
 }: HeaderProps): JSX.Element {
-  return <Text style={StyleSheet.compose(variant, textStyle)}>Header</Text>;
+  return <Text style={StyleSheet.compose(variant, textStyle)}>{children}</Text>;
 }

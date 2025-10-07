@@ -60,6 +60,7 @@ export default function ParentScrollView({
   return (
     <>
       <StatusBar
+        barStyle="dark-content"
         backgroundColor={backgroundColor}
         translucent={!backgroundColor}
       />

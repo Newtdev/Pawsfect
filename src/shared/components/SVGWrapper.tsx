@@ -1,7 +1,7 @@
 import type {ViewStyle} from 'react-native';
 import React, {type JSX} from 'react';
 
-import svg from '@assets/svg';
+import svg from 'src/core/assets/svg';
 
 /**
  * @module SVGWrapper
