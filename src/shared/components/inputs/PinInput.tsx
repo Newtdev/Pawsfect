@@ -1,4 +1,3 @@
-import {horizontalScale, moderateScale} from '@shared/utils/helpers';
 import React, {
   forwardRef,
   type ForwardedRef,
@@ -7,15 +6,16 @@ import React, {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
 } from 'react';
-import {Platform, StyleSheet, type TextInput, View} from 'react-native';
-import InputField from './PawfectInput';
-import {Theme} from '@shared/utils/themes';
-import Fonts from '@shared/utils/fonts';
+import {Platform, TextInput, View} from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import useClipboard from '@hooks/useClipboard';
 import useShakeAnimation from '@hooks/useShakeAnimation';
+
+import InputField from '@shared/components/inputs/PawfectInput';
+import {pinInputStyles} from '@shared/components/styles';
 
 interface State {
   focused: boolean;
@@ -50,7 +50,7 @@ const autoComplete = Platform.select({
 const PinInput = forwardRef(
   (props: PinInputProps, ref: ForwardedRef<TextInput>): JSX.Element => {
     const {
-      value = '',
+      value = '23234',
       codeLength = 5,
       autoFocus = true,
       cellWidth = 54,
@@ -77,6 +77,7 @@ const PinInput = forwardRef(
 
     const handleFocus = useCallback(() => {
       onFocus();
+
       setState(prev => ({...prev, focused: true}));
     }, [onFocus]);
 
@@ -125,18 +126,16 @@ const PinInput = forwardRef(
               key={`pin-cell-${index + 1}`}
               style={[
                 styles.inputField,
-                cellFocused ? styles.cellFocusedDefault : null,
-                state.showError ? styles.error : null,
-                state.showSuccess ? styles.success : null,
+                cellFocused && styles.cellFocusedDefault,
+                state.showError && styles.error,
+                state.showSuccess && styles.success,
                 cellFocusedStyle,
               ]}>
-              <InputField
-                value={value[index] || ''}
+              <TextInput
+                value={value[index]}
                 editable={false}
-                secureTextEntry={secureTextEntry}
-                autoComplete={autoComplete}
-                textInputStyle={styles.cellText}
-                containerStyle={styles.inputFieldContainerStyle}
+                secureTextEntry={true}
+                style={{...styles.inputFieldContainerStyle, ...styles.cellText}}
               />
             </View>
           );
@@ -150,16 +149,16 @@ const PinInput = forwardRef(
 
         styles,
         cellFocusedStyle,
-        secureTextEntry,
       ],
     );
+    const refs = useRef(null);
 
     return (
       <View style={[shakeStyle, styles.cellWrapperContainer]}>
         <Animated.View style={styles.cellWrapper}>{renderCells}</Animated.View>
 
         <InputField
-          ref={ref}
+          forwardRef={ref}
           disableFullscreenUI={true}
           value={value}
           onChangeText={handleInputChange}
@@ -182,71 +181,5 @@ const PinInput = forwardRef(
 );
 
 export default PinInput;
-
-export const pinInputStyles = (cellWidth: number, cellHeight: number) =>
-  StyleSheet.create({
-    cellDefault: {
-      borderWidth: 1,
-    },
-    cellFocusedDefault: {
-      borderColor: Theme.primary.default,
-
-      borderWidth: 1,
-    },
-    error: {
-      borderColor: Theme.error.default,
-      borderWidth: 1,
-    },
-    success: {
-      borderColor: Theme.primary.transparent,
-      borderWidth: 1,
-    },
-    inputFieldContainerStyle: {
-      backgroundColor: 'transparent',
-      width: '100%',
-    },
-    inputField: {
-      backgroundColor: Theme.primary.transparent,
-      width: horizontalScale(cellWidth),
-      height: horizontalScale(cellHeight),
-      marginRight: horizontalScale(8),
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: moderateScale(8),
-      borderWidth: 1,
-      borderColor: Theme.primary.light,
-    },
-    textStyle: {
-      color: 'yellow',
-    },
-    cellWrapperContainer: {
-      flexDirection: 'row',
-      alignItems: 'stretch',
-      justifyContent: 'center',
-    },
-    cellWrapper: {
-      position: 'absolute',
-      height: '100%',
-      flexDirection: 'row',
-      alignItems: 'center',
-    },
-    textStyleRef: {
-      height: horizontalScale(48),
-      marginBottom: horizontalScale(20),
-      flex: 1,
-      opacity: 0,
-      textAlign: 'center',
-      justifyContent: 'center',
-      alignItems: 'center',
-    },
-    cellText: {
-      textAlign: 'center',
-      color: Theme.primary.default,
-      fontFamily: Fonts.bold?.fontFamily,
-      fontWeight: Fonts.bold?.fontWeight as '700',
-      fontStyle: Fonts.bold?.fontStyle,
-    },
-  });
 
 //eslint - plugin - react - native - a11y;

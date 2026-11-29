@@ -1,7 +1,8 @@
+import React from 'react';
 import {StyleSheet, Text, type AccessibilityProps} from 'react-native';
 import type {TextStyle} from 'react-native';
 import type {JSX} from 'react';
-import React from 'react';
+
 import textCompVariant from '@utils/text';
 
 /***

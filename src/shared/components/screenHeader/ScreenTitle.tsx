@@ -1,11 +1,16 @@
 import type {ViewPropsType} from '@shared/types';
-import {If} from '@shared/utils/helpers';
 import React, {type ReactElement, type JSX} from 'react';
-import {View, StyleSheet} from 'react-native';
-import Body from '../Text/Body';
-import IconButton from '../buttons/IconButton';
-import {buttons, screenHeaderStyle} from '../styles';
-import {Theme} from '@shared/utils/themes';
+import {View} from 'react-native';
+
+import IconButton from '@shared/components/buttons/IconButton';
+import If from '@shared/components/container/If';
+import {
+  screenHeaderStyle,
+  buttons,
+  screenTitleStyles,
+} from '@shared/components/styles';
+import Body from '@shared/components/text/Body';
+import Theme from '@shared/utils/themes';
 
 interface ScreenTitleProps {
   title?: string;
@@ -61,9 +66,3 @@ export default function ScreenTitle({
     </View>
   );
 }
-
-const screenTitleStyles = StyleSheet.create({
-  rightContainer: {
-    marginLeft: 'auto',
-  },
-});

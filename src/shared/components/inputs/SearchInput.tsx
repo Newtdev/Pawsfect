@@ -1,21 +1,17 @@
 import React, {type JSX, useState, useRef, useCallback, useEffect} from 'react';
-import {
-  type ViewStyle,
-  type TextInput,
-  type View,
-  StyleSheet,
-} from 'react-native';
-import InputField from './PawfectInput';
-import useDebounceFunction from '@hooks/useDebounceFunction';
-import IconButton from '../buttons/IconButton';
+import {type ViewStyle, type TextInput, type View} from 'react-native';
 import type {SvgProps} from 'react-native-svg';
+
+import useDebounceFunction from '@hooks/useDebounceFunction';
 import {horizontalScale, verticalScale} from '@shared/utils/helpers';
-import {Theme} from '@shared/utils/themes';
+import IconButton from '@shared/components/buttons/IconButton';
+import InputField from '@shared/components/inputs/PawfectInput';
+import {searchInputStyles} from '@shared/components/styles';
 
 interface SearchBarProps {
   placeholder?: string;
   onChangeText: (text: string) => void;
-  icon?: SvgProps['name'] | 'filter';
+  icon?: SvgProps | 'filter';
   value: string;
   onFocus?: () => void;
   onBlur?: () => void;
@@ -88,12 +84,12 @@ export default function SearchBar({
       isFocused={isFocused}
       value={localSearchValue}
       onChangeText={searchChange}
-      containerStyle={styles.inputContainerStyle}
+      containerStyle={searchInputStyles.inputContainerStyle}
       rightComponent={
         <IconButton
-          icon={icon}
+          icon={icon as never}
           onPress={handleIconPress}
-          buttonStyle={styles.iconStyle}
+          buttonStyle={searchInputStyles.iconStyle}
           height={verticalScale(30)}
           width={horizontalScale(20)}
         />
@@ -101,16 +97,3 @@ export default function SearchBar({
     />
   );
 }
-
-const styles = StyleSheet.create({
-  inputContainerStyle: {
-    backgroundColor: Theme.white,
-  },
-  iconStyle: {
-    backgroundColor: Theme.secondary,
-    paddingVertical: verticalScale(8),
-    paddingHorizontal: horizontalScale(8),
-    height: verticalScale(30),
-    width: horizontalScale(30),
-  },
-});

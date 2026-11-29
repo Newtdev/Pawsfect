@@ -5,6 +5,7 @@ import {
   type AccessibilityProps,
 } from 'react-native';
 import React, {type JSX, type ReactElement} from 'react';
+
 import textCompVariant from '@shared/utils/text';
 
 /***

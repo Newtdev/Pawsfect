@@ -1,6 +1,6 @@
 import {type StyleProp, StyleSheet, Text, type TextStyle} from 'react-native';
 import React, {type JSX} from 'react';
-//import {headerStyle} from '../styles';
+
 import textCompVariant from '@shared/utils/text';
 
 /***
@@ -14,12 +14,13 @@ import textCompVariant from '@shared/utils/text';
 interface HeaderProps {
   variant?: StyleProp<TextStyle>;
   textStyle?: TextStyle;
+  children: string;
 }
 
 export default function Header({
   variant = textCompVariant.headerLarge,
   textStyle = {},
+  children,
 }: HeaderProps): JSX.Element {
-  //const style = headerStyle('dark');
-  return <Text style={StyleSheet.compose(variant, textStyle)}>Header</Text>;
+  return <Text style={StyleSheet.compose(variant, textStyle)}>{children}</Text>;
 }

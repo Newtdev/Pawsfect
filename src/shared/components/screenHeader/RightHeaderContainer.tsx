@@ -1,10 +1,11 @@
-import {View, StyleSheet, type ViewStyle} from 'react-native';
 import React from 'react';
-import {Theme} from '@shared/utils/themes';
-import IconButton from '../buttons/IconButton';
-import {moderateScale} from '@shared/utils/helpers';
-import {buttons} from '../styles';
+import {View, type ViewStyle} from 'react-native';
+
 import type {IconName, ViewPropsType} from '@shared/types';
+
+import IconButton from '@shared/components/buttons/IconButton';
+import {buttons, rightHeaderStyles} from '@shared/components/styles';
+import Theme from '@shared/utils/themes';
 
 interface RightHeaderContainerProps {
   leftIcon: IconName;
@@ -22,7 +23,7 @@ export default function RightHeaderContainer({
   rightIconButtonStyle,
 }: Readonly<RightHeaderContainerProps>) {
   return (
-    <View style={[styles.container, containerStyle]}>
+    <View style={[rightHeaderStyles.container, containerStyle]}>
       <IconButton
         icon={leftIcon}
         height={15}
@@ -32,7 +33,7 @@ export default function RightHeaderContainer({
             ...buttons.iconButtonWithBorder,
             ...leftIconButtonStyle,
           },
-          styles.iconButton,
+          rightHeaderStyles.iconButton,
         ]}
       />
       <IconButton
@@ -45,21 +46,9 @@ export default function RightHeaderContainer({
             ...buttons.iconButtonWithBorder,
             ...rightIconButtonStyle,
           },
-          styles.iconButton,
+          rightHeaderStyles.iconButton,
         ]}
       />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-
-    columnGap: moderateScale(15),
-  },
-  iconButton: {
-    borderColor: Theme.black,
-  },
-});

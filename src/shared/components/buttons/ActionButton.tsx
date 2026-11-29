@@ -1,17 +1,14 @@
-import {StyleSheet} from 'react-native';
 import React from 'react';
-import PawfectButton from './PawfectButton';
-import SubHeader from '../Text/SubHeader';
-import textCompVariant from '@shared/utils/text';
-import {Theme} from '@shared/utils/themes';
-import {
-  horizontalScale,
-  If,
-  moderateScale,
-  verticalScale,
-} from '@shared/utils/helpers';
+
 import type {PawfectButtonProps} from '@shared/types';
-import Spinner from '../Spinner';
+
+import textCompVariant from '@shared/utils/text';
+import Theme from '@shared/utils/themes';
+import If from '@shared/components/container/If';
+import PawfectButton from '@shared/components/buttons/PawfectButton';
+import Spinner from '@shared/components/Spinner';
+import SubHeader from '@shared/components/text/SubHeader';
+import {buttonStyles} from '@shared/components/styles';
 
 export enum ButtonTypeEnum {
   Default = 'Default',
@@ -90,18 +87,3 @@ export default function ActionButton({
     </PawfectButton>
   );
 }
-
-export const buttonStyles = StyleSheet.create({
-  button: {
-    borderRadius: moderateScale(36),
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'center',
-    columnGap: 6,
-    alignItems: 'center',
-    height: verticalScale(56),
-    width: horizontalScale(350),
-    paddingVertical: verticalScale(1),
-    paddingHorizontal: horizontalScale(16),
-  },
-});

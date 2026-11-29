@@ -17,7 +17,7 @@ export default function PawfectButton({
     <View style={containerStyle}>
       <TouchableOpacity
         disabled={disabled}
-        activeOpacity={0.7}
+        activeOpacity={0.6}
         ref={buttonRef}
         style={[buttonStyle, disabled && disabledStyle]}
         accessibilityRole="button"

@@ -1,5 +1,6 @@
 import {type StyleProp, StyleSheet, Text, type TextStyle} from 'react-native';
 import React, {type JSX} from 'react';
+
 import textCompVariant from '@shared/utils/text';
 
 /***

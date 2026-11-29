@@ -1,18 +1,19 @@
 import React, {type JSX, useState} from 'react';
-import {StyleSheet, View} from 'react-native';
-import InputField from './PawfectInput';
-import IconButton from '../buttons/IconButton';
-import Caption from '../Text/Caption';
-import {horizontalScale, If} from '@shared/utils/helpers';
-import textCompVariant from '@shared/utils/text';
-import {Theme} from '@shared/utils/themes';
+import {View} from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
+
+import textCompVariant from '@shared/utils/text';
+import IconButton from '@shared/components/buttons/IconButton';
+import If from '@shared/components/container/If';
+import InputField from '@shared/components/inputs/PawfectInput';
+import Caption from '@shared/components/text/Caption';
 import {SHAKE_OFFSET} from '@shared/utils/constant';
+import {formInputStyles} from '@shared/components/styles';
 
 interface FormInputProps {
   placeholder?: string;
@@ -68,10 +69,10 @@ export default function FormInput({
         accessibilityHint=""
       />
       <If condition={error}>
-        <View style={styles.errorContainer}>
+        <View style={formInputStyles.errorContainer}>
           <Caption
-            variant={textCompVariant.captionMedium}
-            textStyle={styles.error}>
+            variant={textCompVariant.captionMedium as never}
+            textStyle={formInputStyles.error}>
             {error ?? ''}
           </Caption>
         </View>
@@ -79,12 +80,3 @@ export default function FormInput({
     </Animated.View>
   );
 }
-
-const styles = StyleSheet.create({
-  errorContainer: {
-    padding: horizontalScale(10),
-  },
-  error: {
-    color: Theme.error.default,
-  },
-});

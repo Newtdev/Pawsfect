@@ -1,14 +1,19 @@
 import React from 'react';
+import {View} from 'react-native';
 import type {JSX, ReactElement} from 'react';
-import {View, StyleSheet} from 'react-native';
 
 import type {ViewPropsType} from '@shared/types';
-import {If} from '@shared/utils/helpers';
-import {Theme} from '@shared/utils/themes';
-import IconButton from '../buttons/IconButton';
-import {buttons, screenHeaderStyle} from '../styles';
-import Body from '../Text/Body';
-import Caption from '../Text/Caption';
+
+import Body from '@shared/components/text/Body';
+import Caption from '@shared/components/text/Caption';
+import If from '@shared/components/container/If';
+import IconButton from '@shared/components/buttons/IconButton';
+import {
+  screenHeaderStyle,
+  buttons,
+  screenHeaderDescriptionStyles,
+} from '@shared/components/styles';
+import Theme from '@shared/utils/themes';
 
 interface ScreenTitleProps {
   title: string;
@@ -51,7 +56,7 @@ export default function ScreenHeaderDescription({
         />
       )}
       <View
-        style={screenTitleStyles.descritionContainer}
+        style={screenHeaderDescriptionStyles.descritionContainer}
         accessible={true}
         accessibilityRole="text"
         accessibilityLabel={`${title}. ${description}`}>
@@ -69,7 +74,7 @@ export default function ScreenHeaderDescription({
           <Caption
             variant="captionMedium"
             textStyle={{
-              ...screenTitleStyles.description,
+              ...screenHeaderDescriptionStyles.description,
             }}
             accessibilityRole="text"
             accessibilityLabel={description}>
@@ -81,15 +86,3 @@ export default function ScreenHeaderDescription({
     </View>
   );
 }
-
-const screenTitleStyles = StyleSheet.create({
-  description: {
-    color: Theme.grey0,
-  },
-
-  descritionContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    rowGap: 2,
-  },
-});
