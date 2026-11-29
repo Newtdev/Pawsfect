@@ -1,6 +1,6 @@
 import {createAPIClient} from 'src/core/service/api-client';
 
-export const clientRequest = createAPIClient('https://petquiz-one.vercel.app');
+export const clientRequest = createAPIClient('https://petquiz-one.vercel.app/');
 
 clientRequest.addRequestInterceptor(config => {
   return config;

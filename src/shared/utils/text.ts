@@ -7,7 +7,7 @@ const textCompVariant: {[x: string]: TextVariantStyle} = {
     ...Fonts.bold,
   },
   headerMedium: {
-    fontSize: 16,
+    fontSize: 32,
     ...Fonts.bold,
   },
   headerSmall: {

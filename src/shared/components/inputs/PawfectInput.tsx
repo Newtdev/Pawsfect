@@ -7,30 +7,12 @@ import {
   type TextStyle,
 } from 'react-native';
 
-import type {ViewPropsType} from '@shared/types';
+import type {InputFieldProps} from '@shared/types';
 import {horizontalScale, verticalScale} from '@shared/utils/helpers';
 import textCompVariant from '@shared/utils/text';
 import Theme from '@shared/utils/themes';
 import {textInputStyles} from '@shared/components/styles';
 import If from '@shared/components/container/If';
-
-type InputFieldProps = {
-  textInputStyle?: TextStyle;
-  value?: string;
-  isFocused?: boolean;
-  forwardRef?: React.Ref<TextInput>;
-  onPress?: () => void;
-  rightComponent?: React.ReactNode;
-  leftComponent?: React.ReactNode;
-  leftContainerStyle?: ViewPropsType;
-  containerStyle?: ViewPropsType;
-  width?: number;
-  height?: number;
-  accessibilityLabel?: string;
-  accessibilityHint?: string;
-  accessible?: boolean;
-  [key: string]: unknown;
-};
 
 function InputField({
   textInputStyle,
@@ -71,6 +53,7 @@ function InputField({
         style={
           {
             height,
+
             ...TEXT_STYLE,
             ...styles.textField,
             ...textInputStyle,
@@ -81,7 +64,7 @@ function InputField({
         accessible={accessible}
         accessibilityLabel={accessibilityLabel}
         accessibilityHint={accessibilityHint}
-        accessibilityRole="search" // or "textbox" depending on your use case
+        accessibilityRole="search"
         {...props}
       />
       <If condition={rightComponent}>

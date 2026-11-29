@@ -14,7 +14,6 @@ export const container = (
   parent: {
     flex: 1,
     flexDirection: 'column',
-    backgroundColor,
   },
   parentWithPadding: {
     flex: 1,

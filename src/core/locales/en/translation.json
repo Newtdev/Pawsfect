@@ -1,0 +1,104 @@
+{
+  "onboarding": {
+    "one": {
+      "header": "AI Pet Health Chat",
+      "descriptions": "Give your pet the very best with PetStop We understand that every pet is different, which is why we've created a personalized shopping experience designed to help you provide the perfect care."
+    },
+    "two": {
+      "header": "Set Reminders For ",
+      "descriptions": "Give your pet the very best with PetStop We understand that every pet is different, which is why we've created a personalized shopping experience designed to help you provide the perfect care."
+    },
+    "three": {
+      "header": "Great Shopping Experience",
+      "descriptions": "Give your pet the very best with PetStop We understand that every pet is different, which is why we've created a personalized shopping experience designed to help you provide the perfect care."
+    },
+    "getStarted": {
+      "header": " What would you love?",
+      "description": "Let us know what yu would use our app for mostly, to help serve you better"
+    }
+  },
+
+  "auth": {
+    "login": {
+      "header": "Welcome Back!",
+      "descriptions": "Sign in to continue to PawsFectCare",
+      "remember": "Remember me",
+      "forget": "Forgot password?",
+      "account": "Don't have an account?",
+      "signup": "Sign Up",
+      "email": "Enter email address",
+      "password": "Enter password"
+    },
+    "signup": {
+      "header": "Join PawsFectCare!",
+      "descriptions": "Create an account to get started",
+      "account": "Already have an account?",
+      "signin": "Sign In",
+      "firstname": "Enter first name",
+      "lastname": "Enter last name"
+    },
+
+    "newPassword": {
+      "header": "Create New Password",
+      "descriptions": "Please  secure new password. Ensure it's unique and strong for the safety of your account."
+    },
+    "verifyAccount": {
+      "header": "Verify your account",
+      "descriptions": "Please enter the One-Time Password (OTP) sent to your email address to complete the verification process"
+    },
+    "accountCreated": {
+      "successful": "Account Created Successfully!",
+      "notifications": "Allow the app to send you notifications about new products, offers and promos",
+      "shopping": "Start Shopping"
+    }
+  },
+  "forgetPassword": {
+    "header": "Reset Your Password",
+    "descriptions": "Please verify your email address, a one time password will be generated and sent to the email provided.",
+    "passwordChangeSucess": "OTP sent successfully",
+    "message": "Check your email for the OTP"
+  
+  },
+
+  "createPassword": {
+    "header": "Create New Password",
+    "descriptions": "Please  secure new password. Ensure it's unique and strong for the safety of your account.",
+    "placeholder1": "Enter New Password",
+    "placeholder2": "Confirm Password",
+    "success": "Password Reset Successfully!"
+  },
+  "networkRequest": {
+    "400": "Oops!, invalid email or password",
+    "408": "Request timeout. Please try again.",
+    "404": "An unexpected error occurred.",
+    "network": "Ops! Network Error. \n Check your connection and try again.",
+    "success": "Successful",
+    "reload": "Reload"
+  },
+  "notification": {
+    "header": "Notifications",
+    "No_Notifications": "You have No Notifications yet",
+    "headerTitle": "You've got a new notification waiting for you, never miss important updates."
+  },
+  "search": {
+    "placeholder": "Search for Products",
+    "title": "Search"
+  },
+  "Tab": {
+    "Home": "Home",
+    "Order": "Order",
+    "Finance": "Finance",
+    "Cart": "Cart",
+    "Account": "Account",
+    "AI": "Decove AI"
+  },
+
+  "button": {
+    "getstarted": "Get Started",
+    "petProduct": "Shop Pet Product",
+    "chat": "Chat With Veterinarian",
+    "signin": "Sign In",
+    "biometric": "Sign in with biometric",
+    "create": "Create Account"
+  }
+}

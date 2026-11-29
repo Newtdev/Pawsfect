@@ -18,7 +18,7 @@ export const verticalScale = (size: number) =>
 export const moderateScale = (size: number, factor = 0.5) =>
   size + (horizontalScale(size) - size) * factor;
 
-const isTablet = width >= 768;
+export const isTablet = width >= 768;
 
 export const isObjectEmpty = (obj: null | undefined | object) =>
   obj === null || obj === undefined || Object.keys(obj).length === 0;

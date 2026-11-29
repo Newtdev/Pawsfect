@@ -5,6 +5,7 @@ import type {
   StyleProp,
   TextStyle,
   ViewStyle,
+  TextInput,
 } from 'react-native';
 
 type FontWeightStyle =
@@ -60,3 +61,49 @@ export type FontKey =
   | 'extraBoldItalic'
   | 'black'
   | 'blackItalic';
+
+export type APP_SCREENS<
+  T extends Record<string, object | undefined>,
+  K = unknown,
+> = Array<
+  {
+    name: keyof T;
+    component: React.ComponentType;
+    options?: object;
+  } & K
+>;
+
+export interface ParentScrollViewProps {
+  children: React.ReactNode;
+  backgroundColor?: string;
+  showsVerticalScrollIndicator?: boolean;
+  noPadding?: boolean;
+  containerStyle?: ViewStyle;
+  onScroll?: () => void;
+  enableAutomaticScroll?: boolean;
+  onTouchParentView?: () => void;
+  statusBarStyle?: 'light-content' | 'dark-content';
+  screenTitle?: ReactElement;
+  disableScrollOnKeyboardHide?: boolean;
+  keyboardAvoidViewEnabled?: boolean;
+  colouredStatusBar?: boolean;
+  bottomOffset?: number;
+}
+
+export type InputFieldProps = {
+  textInputStyle?: TextStyle;
+  value?: string;
+  isFocused?: boolean;
+  forwardRef?: React.Ref<TextInput>;
+  onPress?: () => void;
+  rightComponent?: React.ReactNode;
+  leftComponent?: React.ReactNode;
+  leftContainerStyle?: ViewPropsType;
+  containerStyle?: ViewPropsType;
+  width?: number;
+  height?: number;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
+  accessible?: boolean;
+  [key: string]: unknown;
+};

@@ -6,7 +6,7 @@ module.exports = {
         root: ['.'],
         extensions: ['.js', '.jsx', '.ts', '.tsx'],
         alias: {
-          '@assets': './src/assets',
+          '@assets': './src/core/assets',
           '@features': './src/features',
           '@hooks': './src/shared/hooks',
           '@navigator': './src/navigator',

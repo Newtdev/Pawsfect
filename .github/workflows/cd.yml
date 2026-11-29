@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - UAT
-
+ 
 jobs:
   build_and_distribute_android:
     runs-on: ubuntu-latest
@@ -53,7 +53,7 @@ jobs:
           echo "Firebase Console URI: ${{steps.testing_outputs_android.outputs.FIREBASE_CONSOLE_URI}}"
           echo "Binary Download URI: ${{steps.testing_outputs_android.outputs.BINARY_DOWNLOAD_URI}}"
   
-  build_and_distribute_ios:
+  # build_and_distribute_ios:
     runs-on: macos-latest
     steps:
       - name: Checkout Code
@@ -81,14 +81,12 @@ jobs:
           cd ios
           pod install
 
-      # We are commenting out the certificate and profile installation for now
-      # When ready for a release build, uncomment these lines
-      # - name: Install iOS Certificates & Profiles
-      #   uses: apple-actions/import-certificates@v1
-      #   with:
-      #     p12-password: ${{ secrets.IOS_P12_PASSWORD }}
-      #     p12-certificate-base64: ${{ secrets.IOS_P12_CERTIFICATE_BASE64 }}
-      #     mobile-provision-profile-base64: ${{ secrets.IOS_PROVISION_PROFILE_BASE64 }}
+      - name: Install iOS Certificates & Profiles
+        uses: apple-actions/import-certificates@v1
+        with:
+          p12-password: ${{ secrets.IOS_P12_PASSWORD }}
+          p12-certificate-base64: ${{ secrets.IOS_P12_CERTIFICATE_BASE64 }}
+          mobile-provision-profile-base64: ${{ secrets.IOS_PROVISION_PROFILE_BASE64 }}
 
       - name: Build and Archive iOS Debug
         run: |
